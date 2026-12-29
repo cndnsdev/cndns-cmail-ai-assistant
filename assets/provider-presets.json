@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "service_provider": {
+    "name": "美橙橙邮企业邮局",
+    "login_url": "https://mail.chengmail.cn",
+    "admin_url": "https://mail.chengmail.cn/adm",
+    "imap": {
+      "host": "imap.chengmail.cn",
+      "port": 993,
+      "security": "ssl"
+    },
+    "smtp": {
+      "host": "smtp.chengmail.cn",
+      "port": 465,
+      "security": "ssl"
+    },
+    "notes": "本邮局默认服务器配置。imap.chengmail.cn 支持 993 SSL（默认）与 143 STARTTLS；smtp.chengmail.cn 支持 465 SSL（默认）与 587 STARTTLS。使用自定义域名托管在本邮局的账号同样默认使用以上服务器；账号使用其他服务器时，可在添加账号时用 --imap-host / --smtp-host 覆盖，但必须先向用户确认服务器地址并加 --allow-custom-host，确认通过的服务器会记入本机 trusted-hosts.json 白名单。网页邮箱登录后进入 设置 → 账户与安全 → 账号安全，确认 IMAP 和 SMTP 已勾选开启；该处开启授权码时使用客户端授权码，未开启授权码时使用网页登录密码。创建或删除邮箱账号、修改网页登录密码、重置授权码在管理员后台 https://mail.chengmail.cn/adm 操作。"
+  },
+  "auto_discovery": {
+    "imap_patterns": ["imap.{domain}", "mail.{domain}"],
+    "smtp_patterns": ["smtp.{domain}", "mail.{domain}"],
+    "timeout_seconds": 5
+  }
+}
